@@ -1,4 +1,5 @@
-"""Checks for the skills-only directory edition (claude-plugin/coach).
+"""Checks for the skills-only editions: the full marketplace edition (claude-plugin/coach-full) and the
+Lite-only directory edition (claude-plugin/coach).
 
 - it holds skills, a manifest, an icon, a README and a licence, and nothing that runs;
 - every number, table, question and disclaimer the Lite engines use is in the lite skill, word for word;
@@ -16,7 +17,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PLUGIN = ROOT / "claude-plugin" / "coach"
+PLUGIN = ROOT / "claude-plugin" / "coach-full"
+DIRECTORY = ROOT / "claude-plugin" / "coach"
 SKILLS = PLUGIN / "skills"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tests"))
@@ -69,7 +71,7 @@ class SkillsOnly(unittest.TestCase):
         market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
         self.assertEqual(market["name"], "deploy-axiom-coach")
         self.assertEqual({p["name"]: p["source"] for p in market["plugins"]},
-                         {"axiom-coach": "./claude-plugin/coach", "axiom-coach-lite": "./claude-plugin/lite"})
+                         {"axiom-coach": "./claude-plugin/coach-full", "axiom-coach-lite": "./claude-plugin/lite"})
 
     def test_icon_is_1024_square(self):
         data = (PLUGIN / ".claude-plugin" / "icon.png").read_bytes()
@@ -254,6 +256,54 @@ class FidelityToTheHermesSkills(unittest.TestCase):
                         "claude mcp add --transport http axiom-coach <origin>/mcp", "claude mcp login axiom-coach",
                         "Do not run the commands for them"):
             self.assertIn(snippet, connect)
+
+
+class DirectoryEdition(unittest.TestCase):
+    """claude-plugin/coach is what Claude's directory reviews: the Lite rules skill and nothing that reaches out."""
+
+    def test_nothing_that_runs_and_only_the_lite_skill(self):
+        allowed = {".md", ".json", ".png"}
+        for path in DIRECTORY.rglob("*"):
+            if path.is_dir():
+                continue
+            self.assertTrue(path.suffix in allowed or path.name == "LICENSE", f"unexpected file {path.relative_to(DIRECTORY)}")
+            self.assertFalse(path.stat().st_mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH), f"{path.name} is executable")
+        for name in ("hooks", "bin", "scripts", "monitors", ".mcp.json", ".lsp.json", "agents", "commands"):
+            self.assertFalse((DIRECTORY / name).exists(), name)
+        self.assertEqual(sorted(p.name for p in (DIRECTORY / "skills").iterdir() if p.is_dir()), ["lite"])
+
+    def test_manifest_declares_no_reach(self):
+        manifest = json.loads((DIRECTORY / ".claude-plugin" / "plugin.json").read_text())
+        self.assertEqual(manifest["name"], "axiom-coach")
+        self.assertEqual(manifest["displayName"], "Axiom Coach")
+        self.assertEqual(manifest["version"], "0.2.0")
+        for key in ("hooks", "mcpServers", "lspServers", "bin", "monitors", "skills", "userConfig"):
+            self.assertNotIn(key, manifest)
+        for word in ("connector", "mcp", "/mcp"):
+            self.assertNotIn(word, manifest["description"].lower() + " ".join(manifest["keywords"]))
+        self.assertTrue(manifest["privacyPolicyUrl"].endswith("/claude-plugin/coach/PRIVACY.md"))
+
+    def test_no_instruction_to_connect_anything(self):
+        for path in DIRECTORY.rglob("*.md"):
+            text = path.read_text(encoding="utf-8")
+            for snippet in ("claude mcp", "/mcp", "--transport", "axiom-coach:my-plan", "axiom-coach:coach-desk",
+                            "axiom-coach:connect", "axiom-coach:deploy", "SETUP.md"):
+                self.assertNotIn(snippet, text, f"{path.name}: {snippet}")
+
+    def test_lite_rules_match_the_full_edition(self):
+        ref = "references/split-tables.md"
+        self.assertEqual((DIRECTORY / "skills" / "lite" / ref).read_text(encoding="utf-8"),
+                         (SKILLS / "lite" / ref).read_text(encoding="utf-8"))
+        full = (SKILLS / "lite" / "SKILL.md").read_text(encoding="utf-8").split("## Limits")[0]
+        here = (DIRECTORY / "skills" / "lite" / "SKILL.md").read_text(encoding="utf-8").split("## Limits")[0]
+        self.assertEqual(here, full)
+
+    def test_no_prices_or_health_claims(self):
+        for path in DIRECTORY.rglob("*.md"):
+            text = path.read_text(encoding="utf-8")
+            self.assertIsNone(re.search(r"[$€£]\s?\d", text), f"{path.name} has a price")
+            for word in ("discount", "free trial", "cures", "treats ", "lose weight fast", "burn fat"):
+                self.assertNotIn(word, text.lower(), f"{path.name}: {word}")
 
 
 class NoLeaksAndNoHype(unittest.TestCase):

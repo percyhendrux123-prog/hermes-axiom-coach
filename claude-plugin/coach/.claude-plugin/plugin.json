@@ -1,8 +1,8 @@
 {
   "name": "axiom-coach",
   "displayName": "Axiom Coach",
-  "version": "0.1.0",
-  "description": "Skills for working a coach's desk and a self-serve plan through the open coach app's own connector, the three Lite calculators as written rules, and connector setup steps. Skills only: no scripts, hooks or servers.",
+  "version": "0.2.0",
+  "description": "The three Lite fitness calculators (training split, daily macros, cardio calories) as written step-by-step rules, with the health questions asked first. Skills only: no scripts, hooks, servers or network.",
   "author": {
     "name": "Deploy Axiom"
   },
@@ -14,7 +14,7 @@
     "fitness",
     "skills",
     "calculators",
-    "connector"
+    "macros"
   ],
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://github.com/percyhendrux123-prog/hermes-axiom-coach/blob/main/claude-plugin/coach/PRIVACY.md",

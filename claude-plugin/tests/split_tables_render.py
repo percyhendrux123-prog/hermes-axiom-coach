@@ -59,6 +59,7 @@ def render():
 
 
 if __name__ == "__main__":
-    target = ROOT / "claude-plugin" / "coach" / "skills" / "lite" / "references" / "split-tables.md"
-    target.write_text(render(), encoding="utf-8")
-    print(f"wrote {target}")
+    for edition in ("coach-full", "coach"):
+        target = ROOT / "claude-plugin" / edition / "skills" / "lite" / "references" / "split-tables.md"
+        target.write_text(render(), encoding="utf-8")
+        print(f"wrote {target}")

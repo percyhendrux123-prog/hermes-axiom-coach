@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "axiom-coach",
-      "source": "./claude-plugin/coach",
+      "source": "./claude-plugin/coach-full",
       "description": "Skills for the open coach app's connector (coach desk, self-serve plan, connect, deploy) and the Lite calculators as written rules. Skills only."
     },
     {
