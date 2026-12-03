@@ -151,9 +151,6 @@ use them.
 
 ## Limits
 
-- You are doing the arithmetic yourself. Recheck each step before you give numbers. If the person needs
-  numbers they can rely on to the last digit, the `axiom-coach-lite` plugin from the same marketplace
-  runs the same rules as local tools.
-- Results stay in this chat; nothing syncs across devices. For a plan that keeps a log and follows the
-  person between phone and computer, they need the self-serve plan in the coach app (skill
-  `axiom-coach:my-plan`).
+- You are doing the arithmetic yourself. Recheck each step before you give numbers. Show each step so the
+  person can check it.
+- Results stay in this chat; nothing syncs across devices and nothing is saved.

@@ -73,8 +73,14 @@ claude plugin install axiom-coach@deploy-axiom-coach        # skills only: coach
 claude plugin install axiom-coach-lite@deploy-axiom-coach   # the three Lite calculators as local tools (a mod)
 ```
 
-See `claude-plugin/coach/README.md` and `claude-plugin/lite/README.md` for what each does and does not
-do; the Hermes plugin above is unchanged.
+See `claude-plugin/coach-full/README.md` and `claude-plugin/lite/README.md` for what each does and does
+not do; the Hermes plugin above is unchanged.
+
+Claude's own plugin directory lists a smaller edition, `claude-plugin/coach`: the Lite rules skill
+only, with no connector steps. The directory reviews only what a plugin itself contains, so the coach
+desk, self-serve plan, connect and deploy skills, which work through your own copy of the coach app,
+stay in the marketplace edition above. To connect Claude Code to your app, install that edition and
+follow its README.
 
 ## Disclosures
 

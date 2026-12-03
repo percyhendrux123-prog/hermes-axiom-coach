@@ -1,20 +1,20 @@
-# Privacy: Axiom Coach plugin for Claude
+# Privacy: Axiom Coach plugin for Claude (directory edition)
 
-Applies to the `axiom-coach` plugin in `claude-plugin/coach` (skills only). Last updated 2026-11-23.
+Applies to the `axiom-coach` plugin in `claude-plugin/coach`, the edition listed in Claude's directory. Last updated 2026-12-03.
 
 ## What the plugin is
-A set of written instructions (skills) that Claude loads when relevant. It contains no scripts, hooks, MCP servers, background processes or network code.
+One written skill: the three Lite calculators (training split, daily macros, cardio calories) as step-by-step rules that Claude follows in the chat. It contains no scripts, hooks, MCP servers, connectors, background processes or network code.
 
 ## Data the plugin handles
 - **Collects:** nothing. The plugin has no code that runs, so it cannot collect, send or store data.
-- **Reads:** when you connect your own coach app through its connector, Claude may read records from that app (for example a client's name, plan or check-in) while following these skills. That reading is done by Claude through the connector you set up, under your own permission settings.
-- **Stores:** nothing. The plugin writes no files and keeps no copy of anything it reads.
-- **Shares:** nothing. The plugin sends no data to Deploy Axiom or any other party. Connector traffic goes only between Claude and the app you connected.
-- **Credentials:** connector sign-in is held by Claude in its own store. The plugin never sees it.
-- **Retention:** none by the plugin. Your coach app and Claude keep data under their own policies.
+- **Reads:** only what the person types into the chat (for example age, height, weight, training days), and only to work out the estimate they asked for.
+- **Stores:** nothing. The plugin writes no files and keeps no copy of anything.
+- **Shares:** nothing. The plugin sends no data to Deploy Axiom or any other party, and it connects to no service.
+- **Credentials:** none.
+- **Retention:** none by the plugin. The chat itself is kept under Claude's own policy.
 
 ## Health information
-The calculators give general estimates, not medical advice. The skills stop and point to a doctor when the health screen calls for it.
+The calculators give general estimates, not medical advice. The skill asks five health questions first and stops and points to a doctor when the answers call for it.
 
 ## Contact
 Questions or issues: https://github.com/percyhendrux123-prog/hermes-axiom-coach/issues
