@@ -36,6 +36,14 @@ def flat(text):
     return re.sub(r"\s+", " ", text)
 
 
+def assert_grok_has_no_runtime(test, root):
+    manifest = json.loads((root / ".grok-plugin/plugin.json").read_text())
+    test.assertEqual(manifest["hooks"], "./hooks/grok.json")
+    test.assertEqual(list((root / "hooks").iterdir()), [root / "hooks/grok.json"])
+    test.assertEqual(json.loads((root / manifest["hooks"]).read_text()), {"hooks": {}})
+    test.assertEqual(set(manifest) & {"mcpServers", "lspServers", "agents", "commands"}, set())
+
+
 class SkillsOnly(unittest.TestCase):
     def test_nothing_that_runs(self):
         allowed = {".md", ".json", ".png"}
@@ -44,8 +52,9 @@ class SkillsOnly(unittest.TestCase):
                 continue
             self.assertTrue(path.suffix in allowed or path.name == "LICENSE", f"unexpected file {path.relative_to(PLUGIN)}")
             self.assertFalse(path.stat().st_mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH), f"{path.name} is executable")
-        for name in ("hooks", "bin", "scripts", "monitors", ".mcp.json", ".lsp.json", "agents", "commands"):
+        for name in ("bin", "scripts", "monitors", ".mcp.json", ".lsp.json", "agents", "commands"):
             self.assertFalse((PLUGIN / name).exists(), name)
+        assert_grok_has_no_runtime(self, PLUGIN)
 
     def test_manifest(self):
         manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
@@ -268,8 +277,9 @@ class DirectoryEdition(unittest.TestCase):
                 continue
             self.assertTrue(path.suffix in allowed or path.name == "LICENSE", f"unexpected file {path.relative_to(DIRECTORY)}")
             self.assertFalse(path.stat().st_mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH), f"{path.name} is executable")
-        for name in ("hooks", "bin", "scripts", "monitors", ".mcp.json", ".lsp.json", "agents", "commands"):
+        for name in ("bin", "scripts", "monitors", ".mcp.json", ".lsp.json", "agents", "commands"):
             self.assertFalse((DIRECTORY / name).exists(), name)
+        assert_grok_has_no_runtime(self, DIRECTORY)
         self.assertEqual(sorted(p.name for p in (DIRECTORY / "skills").iterdir() if p.is_dir()), ["lite"])
 
     def test_manifest_declares_no_reach(self):

@@ -1,0 +1,13 @@
+{
+  "name": "axiom-coach-full",
+  "description": "Coach app connector workflows and written Lite calculators. External connector not bundled.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Deploy Axiom"
+  },
+  "homepage": "https://github.com/percyhendrux123-prog/hermes-axiom-coach",
+  "repository": "https://github.com/percyhendrux123-prog/hermes-axiom-coach",
+  "license": "MIT",
+  "hooks": "./hooks/grok.json",
+  "skills": "./grok-skills"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "axiom-coach",
+  "description": "Written rules for the three Lite calculators, with the health questions first.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Deploy Axiom"
+  },
+  "homepage": "https://github.com/percyhendrux123-prog/hermes-axiom-coach",
+  "repository": "https://github.com/percyhendrux123-prog/hermes-axiom-coach",
+  "license": "MIT",
+  "hooks": "./hooks/grok.json",
+  "skills": "./skills"
+}

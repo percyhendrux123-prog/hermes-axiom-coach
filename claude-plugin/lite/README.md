@@ -91,3 +91,11 @@ Code: MIT, see `LICENSE`. Names and marks are not licensed: "Axiom", "Deploy Axi
 I designed it, set the rules for what it may do and refuse, and tested it on my own system. AI agents wrote the code under my spec and review.
 
 Percy Keith, Deploy Axiom. MIT license.
+
+## Grok Build (Terminal UI)
+
+**On Grok:** Requires Node 22+. Reuses the local calculators with the same health screen. The stdio process does not access the network or persist inputs. Calculator requests and results are still part of the Grok conversation.
+
+`session.start` / `tool.call` tool registration and dispatch → local MCP `tools/list` / `tools/call`.
+
+Use `grok inspect --json` with the plugin root to verify discovery and trust before relying on this port.

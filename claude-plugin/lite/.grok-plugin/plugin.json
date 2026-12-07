@@ -1,0 +1,21 @@
+{
+  "name": "axiom-coach-lite",
+  "description": "Three local Lite calculators over stdio. No network or saved inputs.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Deploy Axiom"
+  },
+  "homepage": "https://github.com/percyhendrux123-prog/hermes-axiom-coach",
+  "repository": "https://github.com/percyhendrux123-prog/hermes-axiom-coach",
+  "license": "MIT",
+  "hooks": "./hooks/grok.json",
+  "skills": "./grok-skills",
+  "mcpServers": {
+    "axiom-coach-lite": {
+      "command": "node",
+      "args": [
+        "${GROK_PLUGIN_ROOT}/hooks/lite_mcp.mjs"
+      ]
+    }
+  }
+}
