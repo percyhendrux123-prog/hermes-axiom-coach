@@ -94,7 +94,7 @@ Code: MIT, see `LICENSE`. Names and marks are not licensed: "Axiom", "Deploy Axi
 
 I designed it, set the rules for what it may say and refuse, and tested it on my own system. AI agents wrote the files under my spec and review.
 
-Percy Keith, Deploy Axiom. MIT license.
+Deploy Axiom. MIT license.
 
 ## Grok Build (Terminal UI)
 
