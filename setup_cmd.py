@@ -43,7 +43,8 @@ def normalise_site(raw):
     host = (parts.hostname or "").lower()
     if not host or any(ord(c) < 33 or ord(c) > 126 for c in text) or not _valid_host(host):
         raise ValueError("That does not look like a web address.")
-    if parts.username or parts.password or parts.query or parts.fragment:
+    # The marks themselves count: an empty login, query or fragment reads as absent.
+    if "@" in parts.netloc or "?" in text or "#" in text:
         raise ValueError("Use the plain site address, with no login, ? or # parts.")
     if parts.scheme == "http" and host not in _LOCAL_HOSTS:
         raise ValueError("Use https. Plain http is only accepted for a copy running on this computer (localhost).")

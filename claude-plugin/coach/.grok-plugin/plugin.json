@@ -1,6 +1,6 @@
 {
   "name": "axiom-coach",
-  "description": "Written rules for the three Lite calculators, with the health questions first.",
+  "description": "Written rules for the three Lite calculators, with health questions before macro targets.",
   "version": "0.2.0",
   "author": {
     "name": "Deploy Axiom"

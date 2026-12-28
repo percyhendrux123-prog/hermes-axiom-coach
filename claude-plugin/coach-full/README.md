@@ -19,7 +19,7 @@ All five are skills. Claude loads one when the task matches.
 | `axiom-coach:my-plan` | Work your own self-serve plan: read, log, adjust; never answers the health screen |
 | `axiom-coach:connect` | Prints the steps to connect Claude Code to your own copy of the app. Changes nothing |
 | `axiom-coach:deploy` | Walks someone through `SETUP.md` to run their own copy of the app |
-| `axiom-coach:lite` | The training split, macro and cardio rules, with the five health questions asked first |
+| `axiom-coach:lite` | The training split, macro and cardio rules, with five health questions before macro targets |
 
 ## Install
 

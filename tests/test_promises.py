@@ -42,6 +42,20 @@ print(json.dumps(seen))
 
 
 class Disclosure(unittest.TestCase):
+    def test_the_health_questions_are_only_promised_where_they_are_asked(self):
+        for path in subprocess.run(["git", "ls-files", "*.md", "*.json", "*.yaml", "*.py"], cwd=ROOT, text=True,
+                                   capture_output=True, check=True).stdout.split():
+            if "tests/" in path or path == "CHANGELOG.md":
+                continue
+            text = (ROOT / path).read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"health questions asked first|the health questions first|asks five health questions first", path)
+
+    def test_an_address_with_an_empty_login_query_or_fragment_is_refused(self):
+        for raw in ("https://@coach.example.com", "https://:@coach.example.com", "https://coach.example.com?", "https://coach.example.com/#",
+                    "https://coach.example.com/?"):
+            self.assertIn("no login, ? or # parts", P.setup.slash(raw), raw)
+        self.assertIn("--url https://coach.example.com/mcp", P.setup.slash("https://coach.example.com/some/path"))
+
     def test_only_its_own_skill_files_are_opened_and_nothing_goes_out(self):
         out = subprocess.run([sys.executable, "-B", "-c", PROBE, str(ROOT)], capture_output=True, text=True,
                              check=True).stdout

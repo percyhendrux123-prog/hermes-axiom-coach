@@ -1,6 +1,6 @@
 ---
 name: lite
-description: Use when someone wants a quick training split, daily macro targets or a cardio calorie estimate with no account. Gives the Lite calculator rules as step-by-step instructions, with the health questions asked first.
+description: Use when someone wants a quick training split, daily macro targets or a cardio calorie estimate with no account. Gives the Lite calculator rules as step-by-step instructions, with health questions before macro targets.
 ---
 
 # Lite calculators
