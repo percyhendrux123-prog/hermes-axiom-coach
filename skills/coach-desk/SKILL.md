@@ -30,7 +30,9 @@ tools of its own. If no such tools are loaded, the connector is not set up: run
 - **The server is set to `trust: untrusted`.** A write tool asks for approval in Hermes before it
   runs, and in unattended runs (cron, `hermes chat -q`) writes are refused, unless the coach has
   answered Session or Always for that tool or turned approvals off. Treat that prompt as the
-  coach's decision, not a formality, and never suggest turning it off to save time.
+  coach's decision, not a formality, and never suggest turning it off to save time. Some Hermes
+  versions ask before every call on that server, reads included; an unanswered or refused read is
+  not an empty result, so say you could not read it.
 - **Health screen.** Never answer, infer or fill in a client's health screen (PAR-Q) answers, and never
   describe a flag as cleared. `update_client_onboarding` may key only answers the coach says the client
   gave them directly, word for word. A flagged client is the coach's call, not yours.

@@ -25,7 +25,7 @@ Ask Claude, with the plugin on:
 - Results are estimates for general education, not medical advice. Every result carries that line.
 - Claude does the arithmetic itself from the written rules, so it shows each step for the person to check.
 - Nothing is saved and nothing syncs across devices.
-- Claude cannot answer anyone's health screen or confirm a doctor's clearance. The skill says so.
+- The skill tells Claude never to answer anyone's health screen or confirm a doctor's clearance. That is an instruction, not a lock: answer the questions yourself.
 
 ## This edition and the full one
 

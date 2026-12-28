@@ -23,6 +23,8 @@ plan. A read-only code lets you read; a full-control code also lets you change t
 A write asks for approval in Hermes first (the server is set to `trust: untrusted`), and in
 unattended runs a write is refused, unless the person answered Session or Always for that tool or
 turned approvals off. That is on purpose. Still read each change back to them before you make it.
+Some Hermes versions ask before every call on that server, reads included; a refused read is not an
+empty result, so say you could not read it.
 
 ## The health screen: never yours to answer
 
