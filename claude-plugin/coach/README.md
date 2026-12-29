@@ -1,6 +1,6 @@
 # Axiom Coach for Claude
 
-Axiom Coach gives Claude the three calculators from the open Lite app, written out as step-by-step rules: a training split, daily macro targets, and a cardio calorie estimate. Claude asks five health questions first and stops when the answers call for a doctor. No account, no network, nothing saved.
+Axiom Coach gives Claude the three calculators from the open Lite app, written out as step-by-step rules: a training split, daily macro targets, and a cardio calorie estimate. Before macro targets, Claude asks five health questions and stops when the answers call for a doctor. The split and cardio rules don't ask them. No account, no network, nothing saved.
 
 Built by Deploy Axiom.
 
@@ -10,7 +10,7 @@ One skill. Claude loads it when the task matches.
 
 | Skill | What it does |
 |---|---|
-| `axiom-coach:lite` | The training split, macro and cardio rules, with the five health questions asked first |
+| `axiom-coach:lite` | The training split, macro and cardio rules, with five health questions before macro targets |
 
 ## Try it
 
@@ -25,7 +25,7 @@ Ask Claude, with the plugin on:
 - Results are estimates for general education, not medical advice. Every result carries that line.
 - Claude does the arithmetic itself from the written rules, so it shows each step for the person to check.
 - Nothing is saved and nothing syncs across devices.
-- Claude cannot answer anyone's health screen or confirm a doctor's clearance. The skill says so.
+- The skill tells Claude never to answer anyone's health screen or confirm a doctor's clearance. That is an instruction, not a lock: answer the questions yourself.
 
 ## This edition and the full one
 

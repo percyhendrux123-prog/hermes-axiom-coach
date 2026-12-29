@@ -2,7 +2,7 @@
   "name": "axiom-coach",
   "displayName": "Axiom Coach",
   "version": "0.2.0",
-  "description": "The three Lite fitness calculators (training split, daily macros, cardio calories) as written step-by-step rules, with the health questions asked first. Skills only: no scripts, hooks, servers or network.",
+  "description": "The three Lite fitness calculators (training split, daily macros, cardio calories) as written step-by-step rules, with health questions before macro targets. Skills only: no scripts, hooks, servers or network.",
   "author": {
     "name": "Deploy Axiom"
   },

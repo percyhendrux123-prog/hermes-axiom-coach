@@ -47,21 +47,38 @@ and follow the printed steps. In short: `hermes mcp add axiom-coach --url <site>
 your app's page: a coach pastes a connector code made on the app's AI screen; a self-serve member
 uses their app email and the emailed code), then restart Hermes.
 
-`trust: untrusted` is the point: reads run on their own, a write (a message, a logged set, a program
-change) asks you first, and in unattended runs (cron, `hermes chat -q`) it is refused. The exceptions
-are yours to choose: answering Session or Always for a tool, `/yolo`, or `approvals.mode: off` skip the
-question (see Hermes's MCP `trust` setting).
+`trust: untrusted` is the point: a write (a message, a logged set, a program change) asks you first,
+and in unattended runs (cron, `hermes chat -q`) it is refused. Whether reads ask too depends on your
+Hermes version: the version this was first checked on (0.23.1) let tools the app marks read-only run
+unasked; Hermes 1.1.1 asks before every call on an untrusted server, reads included, and refuses them
+all in unattended runs. The exceptions are yours to choose: answering Session or Always for a tool,
+`/yolo`, or `approvals.mode: off` skip the question (see Hermes's MCP `trust` setting).
 
-## Limits
+## Known limits
+
+**What this plugin does not enforce**
+
+- It has no hooks, so nothing in it stops a call. The question before a write is Hermes's own
+  `trust: untrusted` setting. A server added without that line is fully trusted, including in the
+  moment between `hermes mcp add` and `hermes config set`.
+- The setting covers calls Hermes makes through that server entry. It does not cover a second entry
+  for the same app, another agent or client, or a script that calls the app directly.
+- The skills are instructions, not locks. "Draft, then wait", "one approved draft, one call" and
+  "never answer the health screen" rely on the model following them.
+- Neither the app's server nor the Lite macro calculator can tell whether a person or the agent typed
+  a yes or no to a health question. Ask the questions yourself and check what was sent. A self-serve
+  member confirms a doctor's clearance in the app; the connector has no tool for that step.
+
+**Scope**
 
 - The coach and self-serve parts need a running copy of the coach app (your own, or one someone hosts
   for you). Without one, only the Lite tools and the deploy skill are useful.
 - Lite results are estimates for general education, not medical advice. Every result carries that
   line. Nothing is saved and nothing syncs for Lite; for a plan that follows you between phone and
   computer, use the self-serve plan.
-- The agent cannot answer anyone's health screen or confirm a doctor's clearance. The skills say so and
-  the app's server refuses it.
+- The setup command checks the shape of the address, not that it is your app. It drops any path.
 - Hermes keeps the connector sign-in in its own token store. This plugin never sees or stores it.
+- Windows is not tested.
 
 ## Claude Code
 
@@ -89,7 +106,9 @@ follow its README.
   `ctx.register_skill` (four bundled read-only skills), `ctx.register_command` (`/axiom-coach`),
   `ctx.register_cli_command` (`hermes axiom-coach`). No hooks, no middleware, no dashboard or Desktop half.
 - **Files read:** its own four `SKILL.md` files at load time. **Files written:** none.
-- **Network:** none from the plugin. The connector traffic is Hermes's own MCP client, set up by you.
+- **Network:** none from the plugin. The connector traffic is Hermes's own MCP client, set up by you,
+  to `<your site>/mcp` and that site's sign-in pages. The skills also tell the agent to use it, and the
+  deploy skill tells the agent to read `SETUP.md` and `COSTS.md` from the app's repository on GitHub.
 - **Shell commands, subprocesses, background work, model calls:** none.
 - **Credentials:** none read, none stored. No environment variables required. No telemetry.
 

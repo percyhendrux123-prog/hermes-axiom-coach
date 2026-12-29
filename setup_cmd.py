@@ -43,7 +43,8 @@ def normalise_site(raw):
     host = (parts.hostname or "").lower()
     if not host or any(ord(c) < 33 or ord(c) > 126 for c in text) or not _valid_host(host):
         raise ValueError("That does not look like a web address.")
-    if parts.username or parts.password or parts.query or parts.fragment:
+    # The marks themselves count: an empty login, query or fragment reads as absent.
+    if "@" in parts.netloc or "?" in text or "#" in text:
         raise ValueError("Use the plain site address, with no login, ? or # parts.")
     if parts.scheme == "http" and host not in _LOCAL_HOSTS:
         raise ValueError("Use https. Plain http is only accepted for a copy running on this computer (localhost).")
@@ -53,6 +54,8 @@ def normalise_site(raw):
         port = parts.port
     except ValueError:
         raise ValueError("That port number is not valid.") from None
+    if port == 0:
+        raise ValueError("That port number is not valid.")
     netloc = f"[{host}]" if ":" in host else host
     if port:
         netloc += f":{port}"
@@ -91,9 +94,10 @@ This prints steps only. Nothing was written to your Hermes config.
    Hermes keeps the sign-in in its own token store (~/.hermes/mcp-tokens/); this plugin never sees it.
 
 3. Restart Hermes (or start a new session). The app's tools appear as mcp__{name.replace('-', '_')}__*.
-   Reads run on their own. A write (a message, a logged set, a program change) waits for your yes,
-   and in unattended runs (cron, hermes chat -q) it is refused, not run. Exceptions you choose: an
-   answer of Session or Always for one tool, /yolo, or approvals.mode: off skip that question.
+   A write (a message, a logged set, a program change) waits for your yes, and in unattended runs
+   (cron, hermes chat -q) it is refused, not run. Some Hermes versions (1.1.1 is one) ask before
+   reads too, and then unattended reads are refused as well. Exceptions you choose: an answer of
+   Session or Always for one tool, /yolo, or approvals.mode: off skip that question.
 
 Open the app: {origin}/
 Put it on your Home Screen:

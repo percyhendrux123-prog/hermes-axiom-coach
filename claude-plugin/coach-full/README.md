@@ -19,7 +19,7 @@ All five are skills. Claude loads one when the task matches.
 | `axiom-coach:my-plan` | Work your own self-serve plan: read, log, adjust; never answers the health screen |
 | `axiom-coach:connect` | Prints the steps to connect Claude Code to your own copy of the app. Changes nothing |
 | `axiom-coach:deploy` | Walks someone through `SETUP.md` to run their own copy of the app |
-| `axiom-coach:lite` | The training split, macro and cardio rules, with the five health questions asked first |
+| `axiom-coach:lite` | The training split, macro and cardio rules, with five health questions before macro targets |
 
 ## Install
 
@@ -40,7 +40,7 @@ Then, if you run the coach app, ask Claude to connect it to your app address (th
 
 - The coach and self-serve parts need a running copy of the coach app (your own, or one someone hosts for you). Without one, only the `lite` and `deploy` skills are useful.
 - Lite results are estimates for general education, not medical advice. Every result carries that line. Nothing is saved and nothing syncs for Lite; for a plan that follows you between phone and computer, use the self-serve plan.
-- Claude cannot answer anyone's health screen or confirm a doctor's clearance. The skills say so and the app's server refuses it.
+- The skills tell Claude never to answer anyone's health screen or confirm a doctor's clearance. That is an instruction: the app's server cannot tell whether a person or Claude typed a yes or no, so ask the questions yourself and check what was sent. A self-serve member confirms clearance in the app; the connector has no tool for that step.
 - Claude Code keeps the connector sign-in in its own store. This plugin never sees or stores it.
 
 ## Known gaps

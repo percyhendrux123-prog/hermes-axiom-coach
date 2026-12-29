@@ -14,7 +14,7 @@ One written skill: the three Lite calculators (training split, daily macros, car
 - **Retention:** none by the plugin. The chat itself is kept under Claude's own policy.
 
 ## Health information
-The calculators give general estimates, not medical advice. The skill asks five health questions first and stops and points to a doctor when the answers call for it.
+The calculators give general estimates, not medical advice. Before macro targets the skill asks five health questions, and it stops and points to a doctor when the answers call for it.
 
 ## Contact
 Questions or issues: https://github.com/percyhendrux123-prog/hermes-axiom-coach/issues
